@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orderbook for Android</title>
+<meta name="description" content="An Android app for made-to-order businesses. Keep orders, payments, recipes, costs and customers in one place, with no login and no internet.">
+<meta name="theme-color" content="#2340E0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600&display=swap">
+<style>
+:root{--co:#2340E0;--ye:#FFD84D;--ink:#101A4D;--mut:#565E85;--wash:#E1E7FF;--soft:#DDE3FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:Gabarito,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,74px);line-height:1.02}
+h2{font-size:clamp(32px,4.2vw,46px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #7D90FF;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
+.blue{background:var(--co);color:#fff}
+.soft{color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 24px Gabarito,sans-serif}
+.brand img{width:46px;height:46px;border-radius:13px;border:2px solid #5E74F0}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.bar nav a{padding:11px 0;text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.split{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 56px}
+.say{flex:1 1 440px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-block:72px}
+.say p{max-width:480px;font-size:20px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 28px;border-radius:30px;background:var(--ye);color:var(--ink);font-size:18px;font-weight:600;text-decoration:none}
+.btn:hover{background:#FFE27A}
+.btn svg{flex:none}
+.say .fine,.fine{font-size:15px}
+.phone{flex:0 1 370px;margin-inline:auto;align-self:flex-end;overflow:hidden;height:620px;border:10px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;background:#F3F5FC}
+.phone img{display:block;width:100%;height:auto}
+section{padding-block:88px}
+.list{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px 48px}
+.list li{display:flex;gap:16px}
+.list p{color:var(--mut)}
+.list h3{margin-bottom:4px}
+.ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--wash);color:#1D35BD}
+.shots{display:flex;gap:28px;margin:48px 0 0;padding:0 0 14px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity}
+.shots li{flex:1 0 230px;max-width:300px;scroll-snap-align:start;font-weight:500}
+.shots img{display:block;width:100%;height:auto;border:7px solid var(--ink);border-radius:30px;margin-bottom:12px}
+#screens{background:#F3F5FC}
+#profit{background:var(--ye);padding-block:0}
+#data{background:var(--ink);color:#fff}
+#data .list h3{color:var(--ye);font-size:25px;margin-bottom:6px}
+#data .list li{display:block}
+#data .list p{color:var(--soft)}
+.get{display:flex;flex-wrap:wrap;gap:48px 72px}
+.get>div{flex:1 1 340px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.steps{flex:1 1 400px;margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:16px}
+.steps li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ye);color:var(--ink);font:600 20px Gabarito,sans-serif}
+.steps p{color:var(--soft)}
+footer{background:var(--co);color:var(--soft);padding:0 0 36px;font-size:15px}
+footer .wrap>div{border-top:1px solid #5E74F0;padding-top:24px}
+@media(max-width:600px){.bar nav{gap:0 18px;font-size:16px}section{padding-block:64px}.say{padding-block:48px 40px}.say p{font-size:18px}.phone{height:500px}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="blue">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="icon.svg" alt="">Orderbook</a>
+    <nav aria-label="Page"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#data">Your data</a><a href="#download">Download</a></nav>
+  </div>
+  <div class="wrap split">
+    <div class="say">
+      <h1>Take orders, get paid, know your profit</h1>
+      <p class="soft">Orderbook is the Android app for made-to-order businesses: bakers, cooks and makers who plan every day around pickups and deliveries.</p>
+      <a class="btn" href="https://github.com/affoga2/orderbook/releases/latest/download/orderbook.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>Download for Android</a>
+      <p class="fine soft">Version 0.1.0, 64 MB, for Android 7 or later. <a href="#download">How to install it</a></p>
+    </div>
+    <div class="phone"><img src="img/schedule.png" width="720" height="1475" alt="Schedule screen with a week calendar and today's orders, each showing its price and what has been paid"></div>
+  </div>
+</header>
+<main>
+<section id="features"><div class="wrap">
+  <h2>The whole order, from booking to pickup</h2>
+  <ul class="list">
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Schedule</h3><p>See what is due today, what comes next and which days are busy.</p></div></li>
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Payments</h3><p>Record downpayments and balances. Every order shows what is still owed.</p></div></li>
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg></span><div><h3>Reminders</h3><p>Get a notification before a pickup or delivery is due.</p></div></li>
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M19 15.5a7 7 0 0 1 3 5.5"/></svg></span><div><h3>Customers</h3><p>Keep contacts, order history and balances, and spot your regulars.</p></div></li>
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v20H7a2 2 0 0 1-2-2zM5 18h14"/></svg></span><div><h3>Recipes</h3><p>Turn an ingredient list into the cost of each serving.</p></div></li>
+    <li><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 11H5zM8 10l4-7 4 7"/></svg></span><div><h3>Market lists</h3><p>Plan what to buy, then record what you really paid.</p></div></li>
+  </ul>
+</div></section>
+<section id="screens"><div class="wrap">
+  <h2>Take a look inside</h2>
+  <ul class="shots" tabindex="0" aria-label="App screens">
+    <li><img src="img/order.png" loading="lazy" width="720" height="1475" alt="Order details with status, checklist and items">Tick off each order</li>
+    <li><img src="img/prices.png" loading="lazy" width="720" height="1475" alt="Price list of products grouped by category">Keep your price list</li>
+    <li><img src="img/recipe.png" loading="lazy" width="720" height="1475" alt="Recipe with its cost per serving and an ingredient checklist">Cost your recipes</li>
+    <li><img src="img/dark.png" loading="lazy" width="720" height="1475" alt="Schedule screen in dark mode">Switch to dark mode</li>
+  </ul>
+</div></section>
+<section id="profit"><div class="wrap split">
+  <div class="say">
+    <h2>See what you earned after ingredients</h2>
+    <p>Finished orders count as sales. Bought items count as expenses. Orderbook does the subtraction and shows your best sellers for the week, month or year.</p>
+  </div>
+  <div class="phone"><img src="img/analytics.png" loading="lazy" width="720" height="1475" alt="Analytics screen with total sales, expenses, estimated profit and a chart of sales by day"></div>
+</div></section>
+<section id="data"><div class="wrap">
+  <h2>Your orders stay on your phone</h2>
+  <ul class="list">
+    <li><h3>No login</h3><p>Open the app and start. There is no account to make.</p></li>
+    <li><h3>No internet needed</h3><p>It works in the kitchen, at the market and on the road.</p></li>
+    <li><h3>Backups you control</h3><p>Save everything to a file, photos included, and restore it on another phone.</p></li>
+  </ul>
+</div></section>
+<section id="download" class="blue"><div class="wrap get">
+  <div>
+    <h2>Get Orderbook</h2>
+    <a class="btn" href="https://github.com/affoga2/orderbook/releases/latest/download/orderbook.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>Download for Android</a>
+    <p class="fine soft">Version 0.1.0, 64 MB, for Android 7 or later. There is no iPhone version.</p>
+    <p class="fine soft">On a computer? Open this page on your Android phone to install it.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Download the file</h3><p>Tap the yellow button on your Android phone.</p></li>
+    <li><h3>Open it</h3><p>Tap the finished download, or find orderbook.apk in your Downloads folder.</p></li>
+    <li><h3>Allow the install</h3><p>Orderbook is not on Google Play, so Android asks you to allow installs from your browser. You can turn that off again afterwards.</p></li>
+    <li><h3>Tap Install</h3><p>Open Orderbook and add your first order.</p></li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="wrap"><div>Orderbook for Android. Names and amounts in the screens are samples.</div></div></footer>
+</body>
+</html>
