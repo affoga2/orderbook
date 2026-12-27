@@ -20,8 +20,14 @@ flutter build apk --release
 ```
 
 The file is `build/app/outputs/flutter-apk/app-release.apk`. It is signed with
-the debug key; create your own signing key before publishing, because Android
-only accepts updates signed with the same key.
+`android/app/orderbook-release.jks`, using the password in
+`android/key.properties`. Neither is in Git, so keep a copy somewhere safe:
+Android only accepts updates signed with the same key.
+
+The download website is the `gh-pages` branch. To release a new version, raise
+`version` in `pubspec.yaml` (also the number after `+`), build, and upload the
+file as `orderbook.apk` to a new GitHub release. Then update the version and
+size shown in the website's `index.html`.
 
 ## Develop
 
