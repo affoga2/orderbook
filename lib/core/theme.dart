@@ -47,7 +47,11 @@ ThemeData appTheme(Brightness brightness) {
 
   return ThemeData(
     colorScheme: scheme,
-    appBarTheme: const AppBarTheme(actionsPadding: EdgeInsets.only(right: 8)),
+    appBarTheme: const AppBarTheme(
+      actionsPadding: EdgeInsets.only(right: 8),
+      // The scroll tint would hide the circles behind the icon buttons.
+      surfaceTintColor: Colors.transparent,
+    ),
     listTileTheme: const ListTileThemeData(minTileHeight: 64),
     cardTheme: CardThemeData(
       color: scheme.surfaceContainer,
