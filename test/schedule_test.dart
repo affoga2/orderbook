@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orderbook/core/database/database.dart';
 import 'package:orderbook/features/schedule/domain/order_details.dart';
@@ -79,6 +80,22 @@ void main() {
     await tester.tapOn(find.textContaining('1 upcoming'));
     expect(find.text('Ana Cruz'), findsOneWidget);
     expect(find.text('Unpaid'), findsOneWidget);
+  });
+
+  testWidgets('the calendar shows how many orders a day has', (tester) async {
+    final now = DateTime.now();
+    await pumpApp(tester, seed: (db) async {
+      final ana = await addCustomer(db);
+      for (final status in [
+        OrderStatus.pending,
+        OrderStatus.confirmed,
+        OrderStatus.done,
+        OrderStatus.cancelled,
+      ]) {
+        await addOrder(db, ana, now, status: status);
+      }
+    });
+    expect(find.descendant(of: find.byType(Badge), matching: find.text('3')), findsOneWidget);
   });
 
   testWidgets('deleting an order asks first', (tester) async {

@@ -70,16 +70,30 @@ class ReminderService {
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle
             : AndroidScheduleMode.inexactAllowWhileIdle,
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'order_reminders',
-            'Order reminders',
-            channelDescription: 'Reminders before a pickup or delivery',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
+        notificationDetails: NotificationDetails(android: r.isDue ? _dueAlarm : _reminder),
       );
+
+  static const _reminder = AndroidNotificationDetails(
+    'order_reminders',
+    'Order reminders',
+    channelDescription: 'Reminders before a pickup or delivery',
+    importance: Importance.high,
+    priority: Priority.high,
+  );
+
+  /// Rings with the phone's own alarm sound, at alarm volume.
+  static final _dueAlarm = AndroidNotificationDetails(
+    'order_due',
+    'Order due alarm',
+    channelDescription: 'Rings when a pickup or delivery is due',
+    importance: Importance.max,
+    priority: Priority.max,
+    category: AndroidNotificationCategory.alarm,
+    sound: const UriAndroidNotificationSound('content://settings/system/alarm_alert'),
+    audioAttributesUsage: AudioAttributesUsage.alarm,
+    // Android's FLAG_INSISTENT: keeps ringing until the alert is opened or swiped away.
+    additionalFlags: Int32List.fromList([4]),
+  );
 }
 
 final reminderServiceProvider = Provider((ref) => ReminderService());

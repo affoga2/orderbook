@@ -96,13 +96,30 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
             (byDay[dayOf(d)] ?? []).where((o) => !o.isCancelled).toList(),
         onDaySelected: (day, _) => _select(day),
         onPageChanged: (month) => _month = month,
+        calendarBuilders: CalendarBuilders(
+          markerBuilder: (_, _, orders) => orders.isEmpty
+              ? null
+              : PositionedDirectional(
+                  top: 0,
+                  end: 2,
+                  child: Semantics(
+                    label: _count(orders.length),
+                    excludeSemantics: true,
+                    child: Container(
+                      // The edge keeps it readable against the selected day.
+                      padding: const EdgeInsets.all(2),
+                      decoration:
+                          ShapeDecoration(color: colors.surface, shape: const StadiumBorder()),
+                      child: Badge.count(
+                        count: orders.length,
+                        backgroundColor: colors.primary,
+                        textColor: colors.onPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+        ),
         calendarStyle: CalendarStyle(
-          markersMaxCount: 3,
-          // Leaves room for the dots under the day circle.
-          cellMargin: const EdgeInsets.fromLTRB(6, 2, 6, 10),
-          markersAutoAligned: false,
-          markerDecoration:
-              BoxDecoration(color: colors.primary, shape: BoxShape.circle),
           selectedDecoration:
               BoxDecoration(color: colors.primary, shape: BoxShape.circle),
           selectedTextStyle: TextStyle(color: colors.onPrimary),

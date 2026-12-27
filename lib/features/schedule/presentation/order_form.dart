@@ -177,14 +177,13 @@ class _OrderFormState extends ConsumerState<OrderForm> {
       showMessage(context, "Couldn't save the order: $e");
       return;
     }
-    final allowed =
-        _reminders.isEmpty || await ref.read(reminderServiceProvider).requestPermission();
+    final allowed = await ref.read(reminderServiceProvider).requestPermission();
     if (!mounted) return;
     showMessage(
         context,
         allowed
             ? 'Order saved'
-            : 'Order saved. Turn on notifications in phone settings to get reminders.');
+            : 'Order saved. Turn on notifications in phone settings to hear when it is due.');
     Navigator.pop(context);
   }
 
@@ -296,6 +295,7 @@ class _OrderFormState extends ConsumerState<OrderForm> {
                             on ? _reminders.add(minutes) : _reminders.remove(minutes)),
                   ),
               ]),
+              const Text('It also rings when the order is due.'),
               if (reminderChoices.keys.any(isPast))
                 const Text('Greyed-out times have already passed.'),
             ]),

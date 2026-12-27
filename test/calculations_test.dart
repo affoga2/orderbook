@@ -101,7 +101,7 @@ void main() {
       await expectLater(db.customerDao.remove(ana.id), throwsA(anything));
     });
 
-    test('only future reminders of open orders are planned, soonest first', () async {
+    test('open orders get their future reminders and a due alarm, soonest first', () async {
       final ana = await addCustomer(db);
       final due = DateTime(2030, 1, 10, 15);
       final open = await addOrder(db, ana, due, reminders: {60, 180, 1440});
@@ -109,10 +109,13 @@ void main() {
       await addOrder(db, ana, due, status: OrderStatus.cancelled, reminders: {60});
       final planned = plannedReminders(await db.orderDao.getAll(),
           DateTime(2030, 1, 10), formatDayTime);
-      expect(planned.map((r) => (r.orderId, r.at)), [
-        (open, DateTime(2030, 1, 10, 12)),
-        (open, DateTime(2030, 1, 10, 14)),
+      expect(planned.map((r) => (r.orderId, r.at, r.isDue)), [
+        (open, DateTime(2030, 1, 10, 12), false),
+        (open, DateTime(2030, 1, 10, 14), false),
+        (open, due, true),
       ]);
+      expect(planned.map((r) => r.id).toSet(), hasLength(3));
+      expect(planned.last.title, 'Pickup due now for Ana Cruz');
       expect(planned.first.title, 'Pickup for Ana Cruz');
     });
   });

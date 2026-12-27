@@ -59,9 +59,11 @@ class OrderDetails {
 /// The reminder choices offered on an order, in minutes before it is due.
 const reminderChoices = {1440: '1 day before', 180: '3 hours before', 60: '1 hour before'};
 
-typedef PlannedReminder = ({int id, int orderId, DateTime at, String title, String body});
+typedef PlannedReminder =
+    ({int id, int orderId, DateTime at, String title, String body, bool isDue});
 
-/// Reminders that still have to fire: open orders only, soonest first.
+/// Alerts that still have to fire: open orders only, soonest first. Every order
+/// gets one at its due time, on top of the reminders chosen for it.
 List<PlannedReminder> plannedReminders(
   List<OrderDetails> orders,
   DateTime now,
@@ -69,14 +71,19 @@ List<PlannedReminder> plannedReminders(
 ) =>
     [
       for (final o in orders.where((o) => o.isOpen))
-        for (final r in o.reminders)
+        for (final (id, minutes) in [
+          // Negative, so it never clashes with a reminder's own id.
+          (-o.order.id, 0),
+          for (final r in o.reminders) (r.id, r.minutesBefore),
+        ])
           (
-            id: r.id,
+            id: id,
             orderId: o.order.id,
-            at: o.order.scheduledAt.subtract(Duration(minutes: r.minutesBefore)),
+            at: o.order.scheduledAt.subtract(Duration(minutes: minutes)),
             title: '${o.order.fulfilment == Fulfilment.delivery ? 'Delivery' : 'Pickup'}'
-                ' for ${o.customer.name}',
+                '${minutes == 0 ? ' due now' : ''} for ${o.customer.name}',
             body: '${formatWhen(o.order.scheduledAt)} · ${o.itemsSummary}',
+            isDue: minutes == 0,
           ),
     ].where((r) => r.at.isAfter(now)).toList()
       ..sort((a, b) => a.at.compareTo(b.at));
